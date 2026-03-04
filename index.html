@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaVital | Clínica Estética Colombia</title>
+    <meta name="description" content="Clínica estética especializada en tratamientos faciales, corporales y medicina estética en Colombia. Resultados garantizados.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'clinic-primary': '#F5F0EB',
+                        'clinic-secondary': '#E8D5D0',
+                        'clinic-accent': '#D4A5A5',
+                        'clinic-dark': '#2C2C2C',
+                        'clinic-rose': '#C9A9A6',
+                        'clinic-gold': '#D4AF37'
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #D4A5A5 0%, #C9A9A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 165, 165, 0.2);
+        }
+        
+        .comparison-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .comparison-slider img {
+            width: 100%;
+            display: block;
+        }
+        
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            cursor: ew-resize;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-window {
+            display: none;
+            position: fixed;
+            bottom: 160px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+            flex-direction: column;
+        }
+        
+        .chat-window.active {
+            display: flex;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #ffffff 0%, #faf7f5 100%);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border: 1px solid rgba(212, 165, 165, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans text-clinic-dark bg-clinic-primary antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-clinic-accent to-clinic-rose rounded-full flex items-center justify-center">
+                        <i class="fas fa-spa text-white text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-semibold text-clinic-dark">Derma<span class="text-clinic-accent">Vital</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-sm font-medium hover:text-clinic-accent transition-colors">Inicio</a>
+                    <a href="#nosotros" class="text-sm font-medium hover:text-clinic-accent transition-colors">Nosotros</a>
+                    <a href="#servicios" class="text-sm font-medium hover:text-clinic-accent transition-colors">Servicios</a>
+                    <a href="#resultados" class="text-sm font-medium hover:text-clinic-accent transition-colors">Resultados</a>
+                    <a href="#blog" class="text-sm font-medium hover:text-clinic-accent transition-colors">Blog</a>
+                    <a href="#contacto" class="px-6 py-2 bg-clinic-accent text-white rounded-full text-sm font-medium hover:bg-clinic-rose transition-all hover:shadow-lg">
+                        Agendar Cita
+                    </a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-clinic-dark">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" class="block py-2 text-clinic-dark hover:text-clinic-accent">Inicio</a>
+                <a href="#nosotros" class="block py-2 text-clinic-dark hover:text-clinic-accent">Nosotros</a>
+                <a href="#servicios" class="block py-2 text-clinic-dark hover:text-clinic-accent">Servicios</a>
+                <a href="#resultados" class="block py-2 text-clinic-dark hover:text-clinic-accent">Resultados</a>
+                <a href="#contacto" class="block py-2 text-clinic-accent font-medium">Agendar Cita</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-clinic-primary via-clinic-primary/90 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80" alt="Clínica Estética" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="max-w-2xl" data-aos="fade-up" data-aos-duration="1000">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-4">Bienvenidos a DermaVital</p>
+                <h1 class="font-serif text-5xl md:text-7xl font-light text-clinic-dark leading-tight mb-6">
+                    Belleza que <br>
+                    <span class="italic text-clinic-accent">transciende</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                    Transforma tu imagen con tratamientos estéticos de vanguardia en Colombia. 
+                    Tecnología de punta, profesionales certificados y resultados naturales.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="px-8 py-4 bg-clinic-accent text-white rounded-full text-center font-medium hover:bg-clinic-rose transition-all hover:shadow-xl hover:-translate-y-1">
+                        Consulta Gratis
+                    </a>
+                    <a href="#servicios" class="px-8 py-4 border-2 border-clinic-dark text-clinic-dark rounded-full text-center font-medium hover:bg-clinic-dark hover:text-white transition-all">
+                        Ver Servicios
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center space-x-8">
+                    <div class="text-center">
+                        <p class="font-serif text-3xl text-clinic-accent">+10</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Años experiencia</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="font-serif text-3xl text-clinic-accent">+5000</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Pacientes felices</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="font-serif text-3xl text-clinic-accent">100%</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Seguro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Nuestro Equipo" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 bg-clinic-accent text-white p-6 rounded-2xl shadow-xl">
+                            <p class="font-serif text-4xl font-bold">10+</p>
+                            <p class="text-sm">Años de<br>experiencia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Sobre Nosotros</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark mb-6">Excelencia en <span class="italic text-clinic-accent">medicina estética</span></h2>
+                    
+                    <div class="space-y-6 text-gray-600 leading-relaxed">
+                        <p>
+                            En <strong>DermaVital</strong> combinamos ciencia, tecnología y arte para realzar tu belleza natural. 
+                            Somos pioneros en tratamientos estéticos no invasivos en Colombia.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                            <div class="p-6 bg-clinic-primary rounded-xl">
+                                <i class="fas fa-bullseye text-2xl text-clinic-accent mb-3"></i>
+                                <h3 class="font-serif text-xl mb-2">Misión</h3>
+                                <p class="text-sm">Proporcionar tratamientos estéticos seguros y personalizados que realcen la belleza natural de cada paciente.</p>
+                            </div>
+                            <div class="p-6 bg-clinic-primary rounded-xl">
+                                <i class="fas fa-eye text-2xl text-clinic-accent mb-3"></i>
+                                <h3 class="font-serif text-xl mb-2">Visión</h3>
+                                <p class="text-sm">Ser la clínica estética de referencia en Colombia, reconocida por resultados naturales y atención excepcional.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl mb-4">Nuestro Equipo</h3>
+                        <div class="flex space-x-4">
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80" class="w-20 h-20 rounded-full object-cover mb-2 mx-auto border-2 border-clinic-accent">
+                                <p class="text-sm font-medium">Dra. Ana Martínez</p>
+                                <p class="text-xs text-gray-500">Cirujana Estética</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=80" class="w-20 h-20 rounded-full object-cover mb-2 mx-auto border-2 border-clinic-accent">
+                                <p class="text-sm font-medium">Dr. Carlos Ruiz</p>
+                                <p class="text-xs text-gray-500">Dermatólogo</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&q=80" class="w-20 h-20 rounded-full object-cover mb-2 mx-auto border-2 border-clinic-accent">
+                                <p class="text-sm font-medium">Dra. Laura Gómez</p>
+                                <p class="text-xs text-gray-500">Medicina Estética</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-24 bg-clinic-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Nuestros Servicios</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark mb-4">Tratamientos <span class="italic text-clinic-accent">Exclusivos</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Tecnología de última generación para resultados excepcionales</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-face-smile text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Tratamientos Faciales</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Limpieza facial profunda</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Peeling químico</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Radiofrecuencia facial</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Hidratación intensiva</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $150.000 COP</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-body text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Corporales</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Criolipólisis</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Radiofrecuencia corporal</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Masajes reductores</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Tratamiento celulitis</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $200.000 COP</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-laser text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Láser & Depilación</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Depilación láser definitiva</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Rejuvenecimiento láser</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Eliminación de manchas</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Tratamiento de acné</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $180.000 COP</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-syringe text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Medicina Estética</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Toxina botulínica</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Ácido hialurónico</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Biostimuladores</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Plasma rico en plaquetas</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $350.000 COP</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-spa text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Rejuvenecimiento</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>HIFU</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Microneedling</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Radiofrecuencia fraccionada</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Lifting sin cirugía</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $400.000 COP</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card rounded-2xl p-8 hover-lift cursor-pointer group" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-clinic-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-clinic-accent transition-colors">
+                        <i class="fas fa-heart text-2xl text-clinic-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Wellness</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6 text-sm">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>IV Therapy</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Nutrición estética</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Drenaje linfático</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Masajes relajantes</li>
+                    </ul>
+                    <p class="text-clinic-accent font-medium">Desde $120.000 COP</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contacto" class="inline-flex items-center px-8 py-4 bg-clinic-dark text-white rounded-full font-medium hover:bg-clinic-accent transition-all">
+                    <span>Agendar Valoración</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before & After Gallery -->
+    <section id="resultados" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Resultados Reales</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark mb-4">Antes y <span class="italic text-clinic-accent">Después</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Resultados comprobados de nuestros tratamientos</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" alt="Antes y Después 1" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <p class="font-serif text-xl">Rejuvenecimiento Facial</p>
+                            <p class="text-sm opacity-80">Tratamiento con ácido hialurónico</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-clinic-accent text-white px-3 py-1 rounded-full text-xs font-medium">
+                        Facial
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80" alt="Antes y Después 2" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <p class="font-serif text-xl">Depilación Láser</p>
+                            <p class="text-sm opacity-80">Resultados después de 6 sesiones</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-clinic-accent text-white px-3 py-1 rounded-full text-xs font-medium">
+                        Láser
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Antes y Después 3" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <p class="font-serif text-xl">Tratamiento Corporal</p>
+                            <p class="text-sm opacity-80">Criolipólisis + Radiofrecuencia</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-clinic-accent text-white px-3 py-1 rounded-full text-xs font-medium">
+                        Corporal
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="py-24 bg-clinic-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Promociones Especiales</p>
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Planes y <span class="italic text-clinic-accent">Promociones</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:border-clinic-accent transition-all hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-clinic-accent font-serif text-4xl mb-2">20%</div>
+                    <h3 class="font-serif text-2xl mb-4">Primera Consulta</h3>
+                    <p class="text-gray-300 mb-6">Obtén 20% de descuento en tu primera valoración médica estética.</p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-300">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Evaluación completa</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Plan personalizado</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Presupuesto sin compromiso</li>
+                    </ul>
+                    <button onclick="showPromoCode('PRIMERAVEZ')" class="w-full py-3 border border-clinic-accent text-clinic-accent rounded-full hover:bg-clinic-accent hover:text-white transition-all">
+                        Obtener Código
+                    </button>
+                </div>
+                
+                <div class="bg-clinic-accent rounded-2xl p-8 transform scale-105 shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white text-clinic-accent text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">MÁS POPULAR</div>
+                    <div class="text-white font-serif text-4xl mb-2">30%</div>
+                    <h3 class="font-serif text-2xl mb-4 text-white">Pack Rejuvenecimiento</h3>
+                    <p class="text-white/90 mb-6">Combina 3 sesiones de tratamiento facial y obtén 30% de descuento.</p>
+                    <ul class="space-y-2 mb-6 text-sm text-white/90">
+                        <li><i class="fas fa-check mr-2"></i>3 sesiones de HIFU</li>
+                        <li><i class="fas fa-check mr-2"></i>3 sesiones de radiofrecuencia</li>
+                        <li><i class="fas fa-check mr-2"></i>Productos de cuidado incluidos</li>
+                    </ul>
+                    <button onclick="showPromoCode('PACKVIP')" class="w-full py-3 bg-white text-clinic-accent rounded-full hover:bg-gray-100 transition-all font-medium">
+                        Obtener Código
+                    </button>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:border-clinic-accent transition-all hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-clinic-accent font-serif text-4xl mb-2">15%</div>
+                    <h3 class="font-serif text-2xl mb-4">Amiga Presentada</h3>
+                    <p class="text-gray-300 mb-6">Tú y tu amiga obtienen 15% de descuento en el siguiente tratamiento.</p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-300">
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Válido en todos los servicios</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Acumulable con otras promos</li>
+                        <li><i class="fas fa-check text-clinic-accent mr-2"></i>Sin límite de referidos</li>
+                    </ul>
+                    <button onclick="showPromoCode('AMIGAS')" class="w-full py-3 border border-clinic-accent text-clinic-accent rounded-full hover:bg-clinic-accent hover:text-white transition-all">
+                        Obtener Código
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-24 bg-clinic-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+                <div>
+                    <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Blog</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark">Consejos de <span class="italic text-clinic-accent">Belleza</span></h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-clinic-accent hover:text-clinic-dark transition-colors">
+                    Ver todos <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&q=80" alt="Blog 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <span>15 Feb 2024</span>
+                            <span class="mx-2">•</span>
+                            <span class="text-clinic-accent">Cuidado Facial</span>
+                        </div>
+                        <h3 class="font-serif text-xl mb-3 hover:text-clinic-accent transition-colors cursor-pointer">Rutina de skincare perfecta para cada tipo de piel</h3>
+                        <p class="text-gray-600 text-sm mb-4">Descubre cómo adaptar tu rutina diaria según las necesidades específicas de tu piel...</p>
+                        <a href="#" class="text-clinic-accent text-sm font-medium hover:underline">Leer más</a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="Blog 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <span>10 Feb 2024</span>
+                            <span class="mx-2">•</span>
+                            <span class="text-clinic-accent">Tratamientos</span>
+                        </div>
+                        <h3 class="font-serif text-xl mb-3 hover:text-clinic-accent transition-colors cursor-pointer">Todo sobre el ácido hialurónico: mitos y realidades</h3>
+                        <p class="text-gray-600 text-sm mb-4">Desmentimos los mitos más comunes sobre este popular tratamiento de rejuvenecimiento...</p>
+                        <a href="#" class="text-clinic-accent text-sm font-medium hover:underline">Leer más</a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Blog 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <span>5 Feb 2024</span>
+                            <span class="mx-2">•</span>
+                            <span class="text-clinic-accent">Bienestar</span>
+                        </div>
+                        <h3 class="font-serif text-xl mb-3 hover:text-clinic-accent transition-colors cursor-pointer">Alimentación anti-edad: qué comer para lucir joven</h3>
+                        <p class="text-gray-600 text-sm mb-4">Los alimentos que debes incluir en tu dieta para mantener una piel radiante y saludable...</p>
+                        <a href="#" class="text-clinic-accent text-sm font-medium hover:underline">Leer más</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Testimonios</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark">Lo que dicen <span class="italic text-clinic-accent">nuestros pacientes</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8 relative" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-right text-4xl text-clinic-secondary absolute top-6 right-6"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium">María Fernanda López</p>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Increíble experiencia en DermaVital. El tratamiento de rejuvenecimiento superó mis expectativas. El personal es muy profesional y el ambiente es divino."</p>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-8 relative" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-right text-4xl text-clinic-secondary absolute top-6 right-6"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium">Carolina Mendoza</p>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Llevo 2 años haciéndome la depilación láser aquí y los resultados son permanentes. La tecnología que usan es de última generación."</p>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-8 relative" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-right text-4xl text-clinic-secondary absolute top-6 right-6"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium">Andrea Castro</p>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"La Dra. Martínez es una artista. Mis labios quedaron naturales y hermosos. La recomiendo 100% para tratamientos con ácido hialurónico."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-clinic-primary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">FAQ</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark">Preguntas <span class="italic text-clinic-accent">Frecuentes</span></h2>
+            </div>
+            
+            <div class="space-y-4" id="faq-container">
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium">¿Los tratamientos son dolorosos?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                        La mayoría de nuestros tratamientos son mínimamente invasivos y utilizamos técnicas de anestesia topical o local para garantizar tu comodidad. Algunos tratamientos pueden causar molestias leves, pero nuestro equipo médico te asesorará sobre qué esperar.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium">¿Cuánto duran los resultados?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                        La duración varía según el tratamiento. Los rellenos dérmicos pueden durar 12-18 meses, mientras que tratamientos como la depilación láser son permanentes. Te proporcionaremos una guía específica durante tu consulta.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium">¿Necesito tiempo de recuperación?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                        La mayoría de tratamientos no requieren downtime. Algunos pueden causar enrojecimiento leve que desaparece en pocas horas. Los procedimientos más intensivos pueden requerir 24-48 horas de recuperación.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium">¿Ofrecen financiamiento?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                        Sí, trabajamos con varias entidades financieras para ofrecerte planes de pago flexibles. También aceptamos todas las tarjetas de crédito y débito. Consulta nuestras opciones en recepción.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div data-aos="fade-right">
+                    <p class="text-clinic-accent font-medium tracking-widest uppercase text-sm mb-2">Contacto</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-clinic-dark mb-6">Agenda tu <span class="italic text-clinic-accent">cita</span></h2>
+                    <p class="text-gray-600 mb-8">Completa el formulario y nuestro equipo te contactará en menos de 24 horas para confirmar tu cita.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-clinic-primary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-clinic-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Ubicación</h4>
+                                <p class="text-gray-600 text-sm">Calle 123 # 45-67, El Poblado<br>Medellín, Colombia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-clinic-primary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone text-clinic-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Teléfono</h4>
+                                <p class="text-gray-600 text-sm">+57 (604) 123-4567<br>+57 300 123 4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-clinic-primary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-clock text-clinic-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Horario</h4>
+                                <p class="text-gray-600 text-sm">Lun - Vie: 9:00 AM - 7:00 PM<br>Sáb: 9:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-clinic-primary rounded-full flex items-center justify-center text-clinic-accent hover:bg-clinic-accent hover:text-white transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-clinic-primary rounded-full flex items-center justify-center text-clinic-accent hover:bg-clinic-accent hover:text-white transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-clinic-primary rounded-full flex items-center justify-center text-clinic-accent hover:bg-clinic-accent hover:text-white transition-all">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-clinic-primary rounded-full flex items-center justify-center text-clinic-accent hover:bg-clinic-accent hover:text-white transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-clinic-primary p-8 rounded-2xl" data-aos="fade-left">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-clinic-accent focus:ring-2 focus:ring-clinic-accent/20 outline-none transition-all" placeholder="Tu nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-clinic-accent focus:ring-2 focus:ring-clinic-accent/20 outline-none transition-all" placeholder="300 123 4567">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Correo electrónico</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-clinic-accent focus:ring-2 focus:ring-clinic-accent/20 outline-none transition-all" placeholder="tu@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Servicio de interés</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-clinic-accent focus:ring-2 focus:ring-clinic-accent/20 outline-none transition-all">
+                                <option>Selecciona un servicio</option>
+                                <option>Tratamientos Faciales</option>
+                                <option>Tratamientos Corporales</option>
+                                <option>Láser y Depilación</option>
+                                <option>Medicina Estética</option>
+                                <option>Rejuvenecimiento</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-clinic-accent focus:ring-2 focus:ring-clinic-accent/20 outline-none transition-all" placeholder="Cuéntanos qué necesitas..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-clinic-accent text-white rounded-lg font-medium hover:bg-clinic-rose transition-all hover:shadow-lg">
+                            Enviar Solicitud
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="h-96 bg-gray-200 relative">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d-75.570501!3d6.208809!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428dfb80fad05%3A0x42147cf613c2f5d!2sEl%20Poblado%2C%20Medell%C3%ADn%2C%20Antioquia%2C%20Colombia!5e0!3m2!1ses!2sco!4v1704067200000!5m2!1ses!2sco"
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-clinic-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-clinic-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-spa text-white text-sm"></i>
+                        </div>
+                        <span class="font-serif text-xl font-semibold">Derma<span class="text-clinic-accent">Vital</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Transformando vidas a través de la medicina estética de vanguardia en Colombia.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-clinic-accent transition-colors">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-clinic-accent transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-clinic-accent transition-colors">
+                            <i class="fab fa-tiktok text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Servicios</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Tratamientos Faciales</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Corporales</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Láser & Depilación</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Medicina Estética</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Promociones</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Política de Cookies</a></li>
+                        <li><a href="#" class="hover:text-clinic-accent transition-colors">Tratamiento de Datos</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 DermaVital. Todos los derechos reservados.</p>
+                <p class="text-gray-500 text-xs mt-2 md:mt-0">Registro sanitario: XXXXX - Colombia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/573001234567" target="_blank" class="whatsapp-float w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition-all">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chat-toggle" class="w-14 h-14 bg-clinic-accent rounded-full flex items-center justify-center text-white shadow-lg hover:bg-clinic-rose transition-all">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <div id="chat-window" class="chat-window">
+        <div class="bg-clinic-accent text-white p-4 flex justify-between items-center">
+            <div>
+                <h4 class="font-medium">Chat DermaVital</h4>
+                <p class="text-xs opacity-80">Respondemos en minutos</p>
+            </div>
+            <button id="chat-close" class="hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+            <div class="flex items-start mb-4">
+                <div class="w-8 h-8 bg-clinic-accent rounded-full flex items-center justify-center text-white text-xs mr-2 flex-shrink-0">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm max-w-[80%]">
+                    ¡Hola! Soy el asistente virtual de DermaVital. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-white border-t">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." class="flex-1 px-4 py-2 border rounded-full text-sm focus:outline-none focus:border-clinic-accent">
+                <button id="chat-send" class="w-10 h-10 bg-clinic-accent text-white rounded-full hover:bg-clinic-rose transition-colors">
+                    <i class="fas fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Modal -->
+    <div id="promo-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center transform scale-95 opacity-0 transition-all duration-300" id="promo-content">
+            <div class="w-16 h-16 bg-clinic-accent rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-2">¡Código de Descuento!</h3>
+            <p class="text-gray-600 mb-4">Usa este código al agendar tu cita:</p>
+            <div class="bg-clinic-primary p-4 rounded-lg mb-6">
+                <code id="promo-code" class="text-2xl font-bold text-clinic-accent tracking-widest"></code>
+            </div>
+            <button onclick="closePromoModal()" class="w-full py-3 bg-clinic-accent text-white rounded-full hover:bg-clinic-rose transition-all">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+
+        // Chat Widget
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close');
+        const chatSend = document.getElementById('chat-send');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.add('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        function addMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = `flex items-start mb-4 ${isUser ? 'flex-row-reverse' : ''}`;
+            div.innerHTML = `
+                <div class="w-8 h-8 ${isUser ? 'bg-gray-300' : 'bg-clinic-accent'} rounded-full flex items-center justify-center text-white text-xs ${isUser ? 'ml-2' : 'mr-2'} flex-shrink-0">
+                    <i class="fas ${isUser ? 'fa-user' : 'fa-robot'}"></i>
+                </div>
+                <div class="bg-${isUser ? 'clinic-accent text-white' : 'white'} p-3 rounded-lg ${isUser ? 'rounded-tr-none' : 'rounded-tl-none'} shadow-sm text-sm max-w-[80%]">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function botResponse(userText) {
+            setTimeout(() => {
+                const responses = [
+                    "Gracias por tu mensaje. Un asesor te contactará pronto. ¿Te gustaría agendar una cita?",
+                    "Entiendo. ¿Tienes alguna pregunta específica sobre nuestros tratamientos?",
+                    "Perfecto. Puedes llamarnos al +57 300 123 4567 para información inmediata.",
+                    "Te recomiendo revisar nuestra sección de servicios. ¿Hay algo específico que te interese?"
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, false);
+            }, 1000);
+        }
+
+        chatSend.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (text) {
+                addMessage(text, true);
+                chatInput.value = '';
+                botResponse(text);
+            }
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') chatSend.click();
+        });
+
+        // Promo Modal
+        function showPromoCode(code) {
+            const modal = document.getElementById('promo-modal');
+            const content = document.getElementById('promo-content');
+            document.getElementById('promo-code').textContent = code;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closePromoModal() {
+            const modal = document.getElementById('promo-modal');
+            const content = document.getElementById('promo-content');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos en menos de 24 horas.');
+            e.target.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
